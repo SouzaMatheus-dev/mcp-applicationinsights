@@ -19,9 +19,15 @@ public static partial class KqlGuard
             return false;
         }
 
-        if (ComandoDeControle().IsMatch(texto))
+        if (ComandoDeControle().IsMatch(texto) || ComentarioComControle().IsMatch(texto))
         {
             erro = "Bloqueado: só consulta de leitura. Comandos de controle (.drop, .set, .delete, .create, .alter, .ingest) não são aceitos.";
+            return false;
+        }
+
+        if (VariosComandos().IsMatch(texto))
+        {
+            erro = "Bloqueado: envie uma consulta Kusto por vez.";
             return false;
         }
 
@@ -33,4 +39,10 @@ public static partial class KqlGuard
 
     [GeneratedRegex(@"(?i)(^|[\s;])\.(drop|set|delete|create|alter|ingest|update|append|rename|cancel|execute|drop-table)\b")]
     private static partial Regex ComandoDeControle();
+
+    [GeneratedRegex(@"(?i)//[^\n]*\.(drop|set|delete|create|alter|ingest)\b|/\*[\s\S]*?\.(drop|set|delete|create|alter|ingest)\b")]
+    private static partial Regex ComentarioComControle();
+
+    [GeneratedRegex(@";\s*\S")]
+    private static partial Regex VariosComandos();
 }

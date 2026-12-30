@@ -152,6 +152,43 @@ public sealed class InsightsClient
         return ConsultarAsync(assinatura, componente, horas, kql, cancellationToken);
     }
 
+    public async Task<string> AnalyzeDependencyFailuresAsync(
+        string? assinatura,
+        string? componente,
+        int horas,
+        string? nome,
+        string? papel,
+        CancellationToken cancellationToken)
+    {
+        var kql = """
+            dependencies
+            | where success == false
+            """ + FiltroContem("name", nome) + FiltroContem("cloud_RoleName", papel) + """
+            | summarize Falhas=count(), Onset=min(timestamp), Ultima=max(timestamp), Amostra=take_any(operation_Id)
+              by Tipo=type, Nome=name, ResultCode=tostring(resultCode), Papel=cloud_RoleName
+            | top 15 by Falhas desc
+            """;
+        var bruto = await ConsultarAsync(assinatura, componente, horas, kql, cancellationToken).ConfigureAwait(false);
+        if (bruto.Contains("escolher", StringComparison.OrdinalIgnoreCase) ||
+            bruto.StartsWith("Escolha", StringComparison.Ordinal) ||
+            bruto.StartsWith("Falha", StringComparison.Ordinal))
+        {
+            return bruto;
+        }
+
+        var falhas = bruto.Contains("\"Falhas\"", StringComparison.Ordinal) && !bruto.Contains("\"total\": 0", StringComparison.Ordinal);
+        return JsonSerializer.Serialize(new
+        {
+            tool = "analyze_dependency_failures",
+            verdict = falhas ? "FAILED" : "INCONCLUSIVE",
+            summary = falhas
+                ? "Dependências com falha, status HTTP, onset e operation_Id de amostra numa chamada."
+                : "Nenhuma falha de dependência no recorte. Ausência de falha não prova saúde.",
+            next = falhas ? "amostras_falha ou consultar_kql só no operation_Id devolvido" : "falhas_por_operacao",
+            evidencia = JsonSerializer.Deserialize<object>(bruto),
+        }, Json);
+    }
+
     public Task<string> ExcecoesAsync(string? assinatura, string? componente, int horas, string? texto, string? papel, CancellationToken cancellationToken)
     {
         var kql = """
@@ -390,6 +427,7 @@ public sealed class InsightsClient
             }
         }
 
+        valor = SensitiveDataRedactor.Redact(valor);
         if (valor.StartsWith("eyJ", StringComparison.Ordinal) || valor.Contains("eyJ", StringComparison.Ordinal) && valor.Count(ch => ch == '.') >= 2 && valor.Length > 80)
         {
             return "[jwt omitido]";

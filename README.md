@@ -103,7 +103,7 @@ Deixe o valor só na configuração local do cliente. Não commite tenant, assin
 
 1. `listar_assinaturas` e espere a escolha.
 2. `listar_componentes` com a assinatura escolhida e espere o componente.
-3. Só então consulte falhas, exceções ou Kusto.
+3. Em falha de dependência, comece por `analyze_dependency_failures`. Só então aprofunde com amostras ou Kusto.
 
 Se a resposta vier com `escolher: true`, apresente as opções e pare. Não chute assinatura nem componente.
 
@@ -117,12 +117,13 @@ Todas as ferramentas são leitura. A janela vai de 1 a 168 horas. O padrão é 2
 | `listar_componentes` | Componentes da assinatura escolhida |
 | `usuario_conectado` | Identidade do token, sem devolver o JWT |
 | `falhas_por_operacao` | Falhas de request, no recorte da aba de operações |
+| `analyze_dependency_failures` | Dependência, status HTTP, onset, última falha e `operation_Id` numa chamada |
 | `falhas_de_dependencia` | Dependências com falha |
 | `excecoes` | Exceções agrupadas |
 | `amostras_falha` | Até 15 requests com falha de uma operação |
 | `consultar_kql` | Kusto de leitura no componente escolhido |
 
-`consultar_kql` recusa comando de controle (`.drop`, `.set`, `.delete`, `.create`, `.alter`, `.ingest`).
+`consultar_kql` recusa comando de controle (`.drop`, `.set`, `.delete`, `.create`, `.alter`, `.ingest`) e mais de uma consulta por chamada. `amostras_falha`, `excecoes` e `consultar_kql` mascaram JWT, token, e-mail e CPF.
 
 ## Desenvolvimento
 
