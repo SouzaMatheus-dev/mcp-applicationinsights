@@ -31,6 +31,16 @@ public sealed class InsightsTools(InsightsClient client)
         CancellationToken cancellationToken = default) =>
         client.FalhasPorOperacaoAsync(assinatura, componente, horas, operacao, papel, cancellationToken);
 
+    [McpServerTool(Name = "analyze_dependency_failures"), Description("Uma chamada: dependência, status HTTP, onset, última falha e operation_Id de amostra. Use antes de abrir amostras ou Kusto.")]
+    public Task<string> AnalyzeDependencyFailures(
+        [Description("Nome ou id da assinatura escolhida.")] string assinatura = "",
+        [Description("Nome do componente de Application Insights.")] string componente = "",
+        [Description("Janela em horas, de 1 a 168. Padrão 24.")] int horas = 24,
+        [Description("Trecho do nome da dependência.")] string nome = "",
+        [Description("Trecho de cloud_RoleName. Vazio não filtra.")] string papel = "",
+        CancellationToken cancellationToken = default) =>
+        client.AnalyzeDependencyFailuresAsync(assinatura, componente, horas, nome, papel, cancellationToken);
+
     [McpServerTool(Name = "falhas_de_dependencia"), Description("Falhas de dependência na assinatura e no componente escolhidos.")]
     public Task<string> FalhasDeDependencia(
         [Description("Nome ou id da assinatura escolhida.")] string assinatura = "",

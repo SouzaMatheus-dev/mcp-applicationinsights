@@ -10,7 +10,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>mcp-applicationinsights</ToolCommandName>
     <PackageId>McpApplicationInsights</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.2</Version>
     <Authors>matneves</Authors>
     <Company>SouzaMatheus-dev</Company>
     <Description>Servidor MCP somente leitura para Application Insights. A pessoa escolhe a assinatura e o componente visíveis no próprio login. O pacote não guarda segredo.</Description>
@@ -31,6 +31,10 @@
     <PackageReference Include="Azure.Monitor.Query" Version="1.6.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.4" />
     <PackageReference Include="ModelContextProtocol" Version="1.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="McpApplicationInsights.Tests" />
   </ItemGroup>
 
 </Project>
