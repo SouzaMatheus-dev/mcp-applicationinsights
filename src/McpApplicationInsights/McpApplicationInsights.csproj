@@ -10,7 +10,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>mcp-applicationinsights</ToolCommandName>
     <PackageId>McpApplicationInsights</PackageId>
-    <Version>0.1.2</Version>
+    <Version>0.1.3</Version>
     <Authors>matneves</Authors>
     <Company>SouzaMatheus-dev</Company>
     <Description>Servidor MCP somente leitura para Application Insights. A pessoa escolhe a assinatura e o componente visíveis no próprio login. O pacote não guarda segredo.</Description>

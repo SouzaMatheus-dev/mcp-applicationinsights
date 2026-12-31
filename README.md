@@ -14,7 +14,7 @@
 
 Servidor [MCP](https://modelcontextprotocol.io) somente leitura para Application Insights. Quem usa escolhe a assinatura e o componente visíveis no próprio login. O pacote não escolhe ambiente sozinho.
 
-A credencial fica na máquina (`az login`). O pacote não guarda segredo, assinatura nem token.
+A credencial fica na máquina (`az login`). O pacote não guarda segredo, assinatura nem token. As respostas saem em JSON compacto, sem indentação, para gastar menos tokens no histórico do agente.
 
 Repositório: https://github.com/SouzaMatheus-dev/mcp-applicationinsights
 
